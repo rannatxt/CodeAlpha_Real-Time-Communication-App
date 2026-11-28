@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SecureMeet - Real-Time Communication</title>
+<link rel="stylesheet" href="/css/style.css">
+</head><body>
+<main class="card" id="auth">
+  <h1>SecureMeet</h1><p class="sub">Video calls, screen share, files &amp; whiteboard</p>
+  <div class="tabs"><button id="tab-login" class="active" type="button">Log in</button><button id="tab-register" type="button">Register</button></div>
+  <div id="name-wrap" class="hidden"><label for="name">Name</label><input id="name" type="text" maxlength="40" autocomplete="name"></div>
+  <label for="email">Email</label><input id="email" type="email" autocomplete="email">
+  <label for="password">Password (min 8 characters)</label><input id="password" type="password" autocomplete="current-password">
+  <button class="btn" id="submit" type="button">Log in</button>
+  <div class="msg" id="auth-msg" role="alert"></div>
+</main>
+
+<main class="card hidden" id="lobby">
+  <h1>Hi, <span id="hello"></span></h1><p class="sub">Start a meeting or join one.</p>
+  <button class="btn" id="create" type="button">New meeting</button>
+  <div class="sep"></div>
+  <label for="join-link">Join with a meeting link</label>
+  <input id="join-link" type="text" placeholder="Paste the full link (includes #key)">
+  <button class="btn secondary" id="join" type="button">Join</button>
+  <div class="msg" id="lobby-msg" role="alert"></div>
+  <div class="sep"></div>
+  <button class="btn secondary" id="logout" type="button">Log out</button>
+</main>
+<script type="module" src="/js/lobby.js"></script>
+</body></html>

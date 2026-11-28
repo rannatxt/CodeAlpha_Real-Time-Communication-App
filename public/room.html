@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meeting - SecureMeet</title>
+<link rel="stylesheet" href="/css/style.css">
+</head><body>
+<div class="room">
+  <header class="topbar">
+    <strong>SecureMeet</strong>
+    <span class="badge">&#128274; End-to-end encrypted chat, files &amp; whiteboard</span>
+    <button class="ctl" id="copy" type="button">Copy invite link</button>
+  </header>
+
+  <section class="stage">
+    <div class="grid" id="grid"></div>
+    <div class="board hidden" id="board">
+      <div class="tools">
+        <button id="t-pen" class="active" type="button">Pen</button>
+        <button id="t-eraser" type="button">Eraser</button>
+        <button id="t-text" type="button">Text</button>
+        <input id="color" type="color" value="#111111" aria-label="Color">
+        <input id="size" type="range" min="1" max="24" value="4" aria-label="Brush size">
+        <button id="clear" type="button">Clear</button>
+        <button id="close-board" type="button">Close</button>
+      </div>
+      <canvas id="wb" width="1280" height="720"></canvas>
+    </div>
+  </section>
+
+  <aside class="side">
+    <h3>Chat &amp; files</h3>
+    <div class="chat" id="chat"></div>
+    <form class="compose" id="compose">
+      <input id="msg" type="text" placeholder="Message" maxlength="2000" autocomplete="off">
+      <button class="ctl" id="attach" type="button" title="Share file (max 25 MB)">&#128206;</button>
+      <button class="ctl on" type="submit">Send</button>
+      <input id="file" type="file" class="hidden">
+    </form>
+  </aside>
+
+  <footer class="controls">
+    <button class="ctl" id="mic" type="button">Mute</button>
+    <button class="ctl" id="cam" type="button">Camera off</button>
+    <button class="ctl" id="share" type="button">Share screen</button>
+    <button class="ctl" id="wb-toggle" type="button">Whiteboard</button>
+    <button class="ctl leave" id="leave" type="button">Leave</button>
+  </footer>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script type="module" src="/js/room.js"></script>
+</body></html>
